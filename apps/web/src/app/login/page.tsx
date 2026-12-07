@@ -1,4 +1,4 @@
-import { LiveIcon, Ticket, Armchair, Star, Heart } from '@/components/Icon';
+import { LiveIcon, Film, Sparkles, Check, Ticket } from '@/components/Icon';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { LoginForm } from './LoginForm';
@@ -12,17 +12,17 @@ export default function LoginPage() {
         <div className="absolute -right-16 -top-16 size-64 rounded-full bg-brand/40 blur-3xl" />
         <div className="absolute -bottom-20 -left-10 size-64 rounded-full bg-accent/40 blur-3xl" />
         <div className="relative">
-          <p className="bulbs w-40" />
-          <h2 className="mt-6 font-display text-4xl font-black leading-tight">Your seat is waiting.</h2>
+          <p className="font-mono text-xs uppercase tracking-widest text-gold">Short Drama Platform</p>
+          <h2 className="mt-4 font-display text-4xl font-black leading-tight">Binge local short dramas.</h2>
           <ul className="mt-8 space-y-4 text-white/80">
-            <li className="flex gap-3"><LiveIcon icon={Ticket} size={20} className="shrink-0 text-gold" />Tickets and QR codes, always in your pocket</li>
-            <li className="flex gap-3"><LiveIcon icon={Armchair} size={20} className="shrink-0 text-gold" />Walk the hall in 3D and preview the view from your seat</li>
-            <li className="flex gap-3"><LiveIcon icon={Star} size={20} className="shrink-0 text-gold" />Rate films and read reviews from verified watchers</li>
-            <li className="flex gap-3"><LiveIcon icon={Heart} size={20} className="shrink-0 text-gold" />Save films and get reminded when they open</li>
+            <li className="flex gap-3"><LiveIcon icon={Film} size={20} className="shrink-0 text-gold" />Watch the first 2 episodes of every series free</li>
+            <li className="flex gap-3"><LiveIcon icon={Ticket} size={20} className="shrink-0 text-gold" />Unlock remaining episodes in BDT via bKash or instant demo</li>
+            <li className="flex gap-3"><LiveIcon icon={Sparkles} size={20} className="shrink-0 text-gold" />Creators earn 20% of every episode unlock</li>
+            <li className="flex gap-3"><LiveIcon icon={Check} size={20} className="shrink-0 text-gold" />Simple upload for local creators &amp; admin approval</li>
           </ul>
         </div>
       </aside>
-      <div className="rounded-3xl border border-line bg-white p-7 shadow-sm sm:p-9">
+      <div className="rounded-3xl border border-line bg-white p-7 text-[#17110d] shadow-sm sm:p-9">
         <Suspense>
           <LoginForm />
         </Suspense>

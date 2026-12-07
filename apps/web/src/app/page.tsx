@@ -1,108 +1,125 @@
 import Link from 'next/link';
-import { Hero } from '@/components/home/Hero';
-import { ClosingCta, FilmTile, HallFrame, Head, MoodGrid, NowIndex, ScrollText, TitleMarquee } from '@/components/home/Sections';
-import { HomeShell } from '@/components/home/Shell';
-import { RecentlyViewed } from '@/components/RecentlyViewed';
-import { MOODS, TonightRail } from '@/components/Sections';
-import { api } from '@/lib/api';
-import { citySelection } from '@/lib/city';
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import type { Series } from '@/lib/types';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
-const wrap = 'mx-auto w-full max-w-[1600px] px-5 sm:px-9 lg:px-12';
-const soonDate = (d: string | null) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }).toUpperCase() : 'SOON');
+export default async function HomePage() {
+  const configured = isSupabaseConfigured();
+  let seriesList: Series[] = [];
+  let dbError: string | null = null;
 
-const FEATURES = [
-  ['Walk the real hall', 'Orbit the exact screen you will sit in, row by row, in full 3D.'],
-  ['Watch from your seat', 'Click any seat and the trailer plays on the screen from that exact view.'],
-  ['Let us find the best', 'Tell us the group size and we pick the seats with the best sightline.'],
-] as const;
+  if (configured) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from('series')
+        .select('*, profiles(id, name)')
+        .eq('status', 'approved')
+        .order('created_at', { ascending: false });
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ city?: string }> }) {
-  const city = await citySelection((await searchParams).city);
-  const [movies, soon, tonight] = await Promise.all([
-    api.movies(city.slug),
-    api.comingSoon().catch(() => []),
-    api.tonight(city.slug).catch(() => []),
-  ]);
-  const featured = movies.slice(0, 5);
-  const topRated = [...movies].filter((m) => m.ratingCount >= 3).sort((a, b) => (b.avgRating ?? 0) - (a.avgRating ?? 0)).slice(0, 6);
+      if (error) {
+        dbError = error.message;
+      } else {
+        seriesList = (data as Series[]) ?? [];
+      }
+    } catch (e) {
+      dbError = e instanceof Error ? e.message : 'Failed to load series.';
+    }
+  }
 
   return (
-    <HomeShell>
-      <main id="main-content" className="home bg-night text-[#f4efe6]">
-        <Hero movies={featured} city={city.slug} cityName={city.name} />
+    <main id="main-content" className="min-h-screen bg-night text-[#f4efe6]">
+      {/* Mobile-first Hero */}
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold">
+          Serialized Short Dramas
+        </p>
+        <h1 className="mt-3 max-w-2xl font-display text-3xl font-black leading-tight text-white sm:text-5xl">
+          Watch bite-sized dramas. Support local creators.
+        </h1>
+        <p className="mt-3 max-w-xl text-sm text-white/70 sm:text-base">
+          First 2 episodes of every series are free. Unlock the rest per episode — 20% goes directly to the creator.
+        </p>
+      </section>
 
-        <div className="mt-16 sm:mt-24"><TitleMarquee titles={movies.slice(0, 8).map((m) => m.title)} /></div>
+      {/* Approved Series Feed */}
+      <section id="series-feed" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+          <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
+            Now Streaming
+          </h2>
+          <Link
+            href="/creator"
+            className="text-xs font-semibold text-gold hover:underline"
+          >
+            Creator? Upload a series →
+          </Link>
+        </div>
 
-        <section id="now-showing" aria-labelledby="now-title" className={`${wrap} scroll-mt-24 py-24 sm:py-36`}>
-          <Head kicker={`In cinemas / ${city.name}`} action={{ href: `/movies?city=${city.slug}`, label: 'Filter and sort' }}><span id="now-title">Now<br />showing.</span></Head>
-          <div className="mt-14 sm:mt-20">
-            {movies.length ? <NowIndex movies={movies.slice(0, 8)} city={city.slug} /> : <p className="border border-dashed border-white/25 p-10 text-center text-white/60">Nothing is scheduled in {city.name} right now. Try another city.</p>}
+        {!configured && (
+          <div className="rounded-2xl border border-gold/30 bg-gold/10 p-5 text-sm text-gold">
+            Supabase is not configured yet. Add <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{' '}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in{' '}
+            <code className="font-mono">apps/web/.env.local</code> and run{' '}
+            <code className="font-mono">supabase/schema.sql</code>.
           </div>
-          {movies.length > 8 && <div className="mt-10"><Link href={`/movies?city=${city.slug}`} className="mono border-b border-white/40 pb-1 text-xs uppercase tracking-[0.12em] hover:border-white">All {movies.length} films</Link></div>}
-        </section>
-
-        {tonight.length > 0 && (
-          <section aria-labelledby="tonight-title" className="border-t border-white/15 py-24 sm:py-32">
-            <div className={wrap}>
-              <Head kicker={`Near you in ${city.name}`} align="center"><span id="tonight-title">Starting soon.</span></Head>
-              <div className="mt-14 text-fg"><TonightRail shows={tonight} /></div>
-            </div>
-          </section>
         )}
 
-        <section aria-labelledby="hall-title" className="border-t border-white/15 py-24 sm:py-36">
-          <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_3.2fr]`}>
-            <p className="mono pt-3 text-[11px] uppercase tracking-[0.14em] text-gold">[ Only on CineKart ]</p>
-            <div>
-              <h2 id="hall-title" className="sr-only">Sit in the seat before you book it</h2>
-              <ScrollText text="Sit in the seat before you book it. Walk the real hall in three dimensions, watch the trailer from any row, and know exactly what your evening looks like." />
-            </div>
+        {dbError && (
+          <div className="rounded-2xl border border-brand/30 bg-brand/10 p-5 text-sm text-brand">
+            Database note: {dbError}
           </div>
-          <div className="mt-16 px-2 sm:mt-24 sm:px-3"><HallFrame /></div>
-          <div className={`${wrap} mt-16 grid gap-px sm:grid-cols-3`}>
-            {FEATURES.map(([t, d], k) => (
-              <div key={t} className="border-t border-white/20 pr-8 pt-5">
-                <p className="mono text-[11px] tracking-[0.12em] text-white/50">[ 0{k + 1} ]</p>
-                <h3 className="display mt-6 text-3xl !tracking-[-0.03em]">{t}</h3>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">{d}</p>
-              </div>
+        )}
+
+        {configured && !dbError && seriesList.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-white/20 p-10 text-center text-sm text-white/60">
+            No approved series yet. Sign up as a creator to upload your first short drama!
+          </div>
+        )}
+
+        {seriesList.length > 0 && (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {seriesList.map((item) => (
+              <Link
+                key={item.id}
+                href={`/series/${item.id}`}
+                className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition hover:border-gold/40"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-black/40">
+                  {item.thumbnail_url ? (
+                    <img
+                      src={item.thumbnail_url}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-xs text-white/40">
+                      No thumbnail
+                    </div>
+                  )}
+                </div>
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-lg font-bold text-white group-hover:text-gold">
+                      {item.title}
+                    </h3>
+                    <span className="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                      Ep 1–2 Free
+                    </span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-sm text-white/65">
+                    {item.description}
+                  </p>
+                  <p className="mt-3 text-xs text-white/45">
+                    By {item.profiles?.name ?? 'Creator'}
+                  </p>
+                </div>
+              </Link>
             ))}
           </div>
-          <div className={`${wrap} mt-12`}>
-            <Link href="/demo" className="mono inline-flex items-center gap-2 border-b border-white/40 pb-1 text-xs uppercase tracking-[0.12em] hover:border-white">Open the full 3D hall</Link>
-          </div>
-        </section>
-
-        <section aria-labelledby="mood-title" className="border-t border-white/15 py-24 sm:py-32">
-          <div className={wrap}>
-            <Head kicker="Not sure what to watch?"><span id="mood-title">Pick a<br />mood.</span></Head>
-            <div className="mt-14"><MoodGrid moods={MOODS} city={city.slug} /></div>
-          </div>
-        </section>
-
-        {topRated.length > 0 && (
-          <section aria-labelledby="top-title" className="border-t border-white/15 py-24 sm:py-32">
-            <div className={wrap}><Head kicker="Loved by audiences"><span id="top-title">Top rated.</span></Head></div>
-            <ul className="rail no-scrollbar mt-14" style={{ paddingInline: 'clamp(1.25rem, 4vw, 3rem)' }}>
-              {topRated.map((m) => <li key={m.id}><FilmTile movie={m} city={city.slug} tag={`${m.avgRating?.toFixed(1)} / 5`} /></li>)}
-            </ul>
-          </section>
         )}
-
-        {soon.length > 0 && (
-          <section aria-labelledby="soon-title" className="border-t border-white/15 py-24 sm:py-32">
-            <div className={wrap}><Head kicker="Mark your calendar" action={{ href: '/movies?status=coming_soon', label: 'See all' }}><span id="soon-title">Coming soon.</span></Head></div>
-            <ul className="rail no-scrollbar mt-14" style={{ paddingInline: 'clamp(1.25rem, 4vw, 3rem)' }}>
-              {soon.map((m) => <li key={m.id}><FilmTile movie={m} city={city.slug} tag={soonDate(m.releaseDate)} soon /></li>)}
-            </ul>
-          </section>
-        )}
-
-        <section className={`${wrap} border-t border-white/15 py-28 sm:py-44`}><ClosingCta /></section>
-      </main>
-      <div className="bg-ink px-4 empty:hidden sm:px-6"><div className="mx-auto max-w-7xl py-14"><RecentlyViewed city={city.slug} /></div></div>
-    </HomeShell>
+      </section>
+    </main>
   );
 }

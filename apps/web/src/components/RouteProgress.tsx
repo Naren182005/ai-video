@@ -14,6 +14,7 @@ function Bar() {
   const [p, setP] = useState(0);
   const [on, setOn] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stuckTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const first = useRef(true);
 
   useEffect(() => {
@@ -27,15 +28,26 @@ function Bar() {
       setOn(true);
       setP(8);
       if (timer.current) clearInterval(timer.current);
+      if (stuckTimer.current) clearTimeout(stuckTimer.current);
       timer.current = setInterval(() => setP((v) => (v < 90 ? v + (90 - v) * 0.08 : v)), 200);
+      stuckTimer.current = setTimeout(() => {
+        if (timer.current) clearInterval(timer.current);
+        setOn(false);
+        setP(0);
+      }, 2500);
     };
     document.addEventListener('click', click, true);
-    return () => document.removeEventListener('click', click, true);
+    return () => {
+      document.removeEventListener('click', click, true);
+      if (timer.current) clearInterval(timer.current);
+      if (stuckTimer.current) clearTimeout(stuckTimer.current);
+    };
   }, []);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     if (timer.current) clearInterval(timer.current);
+    if (stuckTimer.current) clearTimeout(stuckTimer.current);
     setP(100);
     const t = setTimeout(() => { setOn(false); setP(0); }, 350);
     return () => clearTimeout(t);
