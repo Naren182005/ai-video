@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+.turbo
+coverage
+.env
+.env.*
+!.env.example
+*.log
+.next-check/
+
+# Local test scratch (logs, scripts)
+.scratch/
+# Raw Sketchfab downloads (~300 MB). The optimized GLBs next to them are committed; regenerate with `pnpm models:optimize`.
+packages/theater3d/assets/models/source/

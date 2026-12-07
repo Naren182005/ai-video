@@ -1,0 +1,158 @@
+﻿/** Original fictional films and venues for the multi-city demo. */
+export const circuits = [
+  ['Bengaluru', 'Karnataka', 'KA', 'Indiranagar', 'Jayanagar', 'Kannada'],
+  ['Mumbai', 'Maharashtra', 'MH', 'Bandra', 'Dadar', 'Marathi'],
+  ['Chennai', 'Tamil Nadu', 'TN', 'Adyar', 'Anna Nagar', 'Tamil'],
+  ['Hyderabad', 'Telangana', 'TS', 'Jubilee Hills', 'Begumpet', 'Telugu'],
+  ['Kochi', 'Kerala', 'KL', 'Fort Kochi', 'Edappally', 'Malayalam'],
+  ['Kolkata', 'West Bengal', 'WB', 'Ballygunge', 'Salt Lake', 'Bengali'],
+  ['Pune', 'Maharashtra', 'MH', 'Kothrud', 'Baner', 'Marathi'],
+  ['Delhi', 'Delhi', 'DL', 'Saket', 'Dwarka', 'Hindi'],
+] as const;
+
+export const features = [
+  [
+    'Amber Frequency',
+    'Kannada',
+    'Mystery',
+    'A radio repairer picks up a railway announcement for a station that closed thirty years ago.',
+  ],
+  [
+    'The Kite Ledger',
+    'Hindi',
+    'Family',
+    'A girl maps every rooftop in her town to reunite a retired kite maker with his oldest rival.',
+  ],
+  [
+    'Salt Lantern',
+    'Tamil',
+    'Thriller',
+    'A lighthouse keeper has one tide cycle to decipher a message carved into a drifting fishing boat.',
+  ],
+  [
+    'Borrowed Sunday',
+    'Marathi',
+    'Comedy',
+    "Two neighbours swap Sunday shifts and accidentally become the guests of honour at each other's reunions.",
+  ],
+  [
+    'Mango Season',
+    'Telugu',
+    'Drama',
+    'Three sisters return for the last harvest before their family orchard changes hands.',
+  ],
+  [
+    'Harbour of Paper',
+    'Malayalam',
+    'Romance',
+    'An archivist restoring ferry tickets follows handwritten notes across the islands of Kochi.',
+  ],
+  [
+    'Blue Tram Home',
+    'Bengali',
+    'Drama',
+    'On the last evening of his route, a conductor sets out to return seven objects from lost property.',
+  ],
+  [
+    'Europa Post',
+    'English',
+    'Sci-Fi',
+    'A courier on an ice moon must carry the final handwritten letter between two failing outposts.',
+  ],
+  [
+    'Kaveri Mile',
+    'Kannada',
+    'Sports',
+    'A school relay team persuades a former sprinter to train them on the riverbank.',
+  ],
+  [
+    'Platform Nine Bells',
+    'Hindi',
+    'Mystery',
+    'A station announcer recognises a missing musician in a recording used for the evening chime.',
+  ],
+  [
+    'The Brass Sparrow',
+    'Tamil',
+    'Adventure',
+    'A clockmaker and her apprentice follow a mechanical bird through the old quarter.',
+  ],
+  [
+    'Two Cups at Dawn',
+    'Marathi',
+    'Romance',
+    'Rival tea sellers share a stall during roadworks and discover the secret behind their oldest recipe.',
+  ],
+  [
+    'Red Soil Derby',
+    'Telugu',
+    'Sports',
+    "A mechanic builds a racing bicycle from scrap for her father's final hill climb.",
+  ],
+  [
+    'The Rain Atlas',
+    'Malayalam',
+    'Adventure',
+    'A young cartographer traces a forgotten monsoon trail with a reluctant mountain guide.',
+  ],
+  [
+    'A Room for Ragini',
+    'Bengali',
+    'Musical',
+    'Five tenants turn a threatened boarding house into a one-night concert hall.',
+  ],
+  [
+    'Signal Beyond Dawn',
+    'English',
+    'Sci-Fi',
+    'An observatory technician hears a signal that returns one second earlier every morning.',
+  ],
+  [
+    'The Tamarind Club',
+    'Kannada',
+    'Comedy',
+    'Four retired teachers enter a neighbourhood cooking contest with an unfinished recipe.',
+  ],
+  [
+    'Dust and Marigolds',
+    'Hindi',
+    'Drama',
+    'A wedding photographer returns to her village to finish a portrait her mother started.',
+  ],
+  [
+    'Painted Shore',
+    'Tamil',
+    'Animation',
+    'A tiny painted fish escapes a mural to bring colour back to a coastal town.',
+  ],
+  [
+    'One Empty Chair',
+    'Marathi',
+    'Mystery',
+    'A touring theatre troupe discovers that each audience remembers a different final scene.',
+  ],
+  [
+    'The Moonseed Express',
+    'Telugu',
+    'Animation',
+    'A child stows away aboard a train that carries seeds to gardens on the moon.',
+  ],
+  [
+    'Pepper House',
+    'Malayalam',
+    'Comedy',
+    'A family opens its ancestral home to travellers on the very day every cousin returns.',
+  ],
+  [
+    'Midnight at Howrah',
+    'Bengali',
+    'Thriller',
+    'A night porter has until sunrise to identify the owner of an unclaimed violin.',
+  ],
+  [
+    'The Quiet Orbit',
+    'English',
+    'Adventure',
+    'Two trainee pilots use obsolete star charts to guide a research ship home.',
+  ],
+] as const;

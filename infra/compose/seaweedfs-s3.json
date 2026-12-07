@@ -1,0 +1,10 @@
+{
+  "identities": [
+    {
+      "name": "cinekart-dev",
+      "credentials": [{ "accessKey": "cinekart", "secretKey": "cinekart-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    },
+    { "name": "anonymous", "actions": ["Read:media"] }
+  ]
+}

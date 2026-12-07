@@ -1,0 +1,44 @@
+{
+  "name": "@cinekart/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "drizzle"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts",
+    "populate": "tsx src/populate-demo.ts",
+    "reviews": "tsx src/demo-reviews.ts",
+    "credits": "tsx src/demo-credits.ts",
+    "people": "tsx src/demo-people.ts"
+  },
+  "dependencies": {
+    "@cinekart/seat-geometry": "workspace:*",
+    "drizzle-orm": "^0.44.2",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@cinekart/config": "workspace:*",
+    "@types/node": "^22.15.0",
+    "drizzle-kit": "^0.31.1",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

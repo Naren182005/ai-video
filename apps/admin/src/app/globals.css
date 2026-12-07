@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+@import '../../../../packages/ui/src/theme.css';
+@source '../../../../packages/ui/src';
+
+/* Tailwind v4 resets buttons to the default arrow: give every clickable control the pointer hand again. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"],
+  [role="tab"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer; /* buttons */
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
